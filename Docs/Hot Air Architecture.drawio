@@ -1,6 +1,6 @@
-<mxfile host="Electron">
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.5.2 Chrome/142.0.7444.265 Electron/39.6.1 Safari/537.36" version="29.5.2">
   <diagram name="Page-1" id="ofXPI4Es6aTNujyX_nhA">
-    <mxGraphModel dx="1030" dy="674" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1148" dy="745" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -181,6 +181,58 @@
         </mxCell>
         <mxCell id="BIRKDzTE1hOrJJFA22z2-10" parent="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;" value="&lt;ul style=&quot;margin-top:0cm&quot; type=&quot;square&quot;&gt;&lt;span style=&quot;font-size: 24px;&quot;&gt;&lt;b&gt;Legend&lt;/b&gt;&lt;/span&gt;&lt;br&gt; &lt;li&gt;&lt;strong&gt;RDGW (Remote Desktop Gateway):&lt;/strong&gt; Lets external users connect securely over HTTPS to internal desktops without a VPN. It tunnels RDP traffic and enforces access policies.&lt;/li&gt;&lt;br&gt;&lt;li&gt;&lt;strong&gt;RDWeb (Remote Desktop Web Access):&lt;/strong&gt; The web portal where users sign in and see the desktops and apps they’re entitled to.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;RDCB (Remote Desktop Connection Broker):&lt;/strong&gt; The brain of the deployment. It tracks which sessions are running on which hosts, reconnects users to their existing sessions, and balances new sessions across hosts.&lt;/li&gt;&lt;br&gt;&lt;li&gt;&lt;strong&gt;RDLS (Remote Desktop Licensing Server):&lt;/strong&gt; Issues and tracks RDS client access licenses (CALs).&lt;/li&gt;&lt;li&gt;&lt;strong&gt;RDSH (Remote Desktop Session Host):&lt;/strong&gt; The workhorse VMs where users’ sessions actually run.&lt;/li&gt;&lt;br/&gt;&lt;li&gt;&lt;strong&gt;AD (Active Directory):&lt;/strong&gt; Domain controllers for authentication, group policy, and user identity.&lt;/li&gt;&lt;br/&gt;&lt;li&gt;&lt;strong&gt;File Server (UPD, etc.):&lt;/strong&gt; Hosts &lt;strong&gt;User Profile Disks&lt;/strong&gt;, so a user’s profile and settings follow them between session hosts.&lt;/li&gt;&lt;br/&gt;&lt;li&gt;&lt;strong&gt;Azure SQL DB:&lt;/strong&gt; The database the Connection Broker uses to store deployment and session state. Using a shared database is what makes the broker highly available (multiple RDCB instances can share the same state).&lt;/li&gt;&lt;/ul&gt;" vertex="1">
           <mxGeometry height="569.7" width="320" x="1240" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="5iuwpJjEIqV6yaiwcePg-10" edge="1" parent="1" source="5iuwpJjEIqV6yaiwcePg-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="5iuwpJjEIqV6yaiwcePg-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5iuwpJjEIqV6yaiwcePg-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Start" vertex="1">
+          <mxGeometry height="80" width="120" x="160" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="5iuwpJjEIqV6yaiwcePg-17" edge="1" parent="1" source="5iuwpJjEIqV6yaiwcePg-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="5iuwpJjEIqV6yaiwcePg-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5iuwpJjEIqV6yaiwcePg-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="User is reddirected to their assigned workspace" vertex="1">
+          <mxGeometry height="60" width="120" x="780" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="5iuwpJjEIqV6yaiwcePg-12" edge="1" parent="1" source="5iuwpJjEIqV6yaiwcePg-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="5iuwpJjEIqV6yaiwcePg-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5iuwpJjEIqV6yaiwcePg-14" edge="1" parent="1" source="5iuwpJjEIqV6yaiwcePg-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="5iuwpJjEIqV6yaiwcePg-9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="890" />
+              <mxPoint x="444" y="890" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5iuwpJjEIqV6yaiwcePg-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="User types and enters their credentials" vertex="1">
+          <mxGeometry height="60" width="120" x="580.4200000000001" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="5iuwpJjEIqV6yaiwcePg-11" edge="1" parent="1" source="5iuwpJjEIqV6yaiwcePg-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="5iuwpJjEIqV6yaiwcePg-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5iuwpJjEIqV6yaiwcePg-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="User gets reddirected to log in page" vertex="1">
+          <mxGeometry height="60" width="120" x="383.6" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="5iuwpJjEIqV6yaiwcePg-13" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Successful Log in" vertex="1">
+          <mxGeometry height="30" width="60" x="710" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="5iuwpJjEIqV6yaiwcePg-15" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Unsuccessful Log in" vertex="1">
+          <mxGeometry height="30" width="60" x="570" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="5iuwpJjEIqV6yaiwcePg-19" edge="1" parent="1" source="5iuwpJjEIqV6yaiwcePg-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="5iuwpJjEIqV6yaiwcePg-9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1060" y="940" />
+              <mxPoint x="444" y="940" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5iuwpJjEIqV6yaiwcePg-16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Session expires" vertex="1">
+          <mxGeometry height="60" width="120" x="1000" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="5iuwpJjEIqV6yaiwcePg-18" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="30 minute retention" vertex="1">
+          <mxGeometry height="30" width="60" x="920" y="750" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

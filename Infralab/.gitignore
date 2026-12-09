@@ -1,0 +1,5 @@
+pfsense/config.xml
+*.tfstate*
+.terraform/
+terraform.tfvars
+ecl.img
