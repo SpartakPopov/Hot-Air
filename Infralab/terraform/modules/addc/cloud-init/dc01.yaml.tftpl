@@ -1,0 +1,37 @@
+hostname: addc
+fqdn: addc.${domain}
+manage_etc_hosts: false
+package_update: true
+package_upgrade: false
+
+users:
+  - name: ubuntu
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+packages:
+  - qemu-guest-agent
+  - acl
+  - attr
+  - samba
+  - samba-dsdb-modules
+  - samba-vfs-modules
+  - winbind
+  - libpam-winbind
+  - libnss-winbind
+  - krb5-user
+  - dnsutils
+  - chrony
+
+write_files:
+  - path: /root/provision-dc.sh
+    permissions: '0700'
+    content: |
+${indent(6, script)}
+
+runcmd:
+  - systemctl enable --now qemu-guest-agent
+  - [ bash, /root/provision-dc.sh ]

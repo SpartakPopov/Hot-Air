@@ -1,0 +1,42 @@
+set -euo pipefail
+exec > /var/log/dc-provision.log 2>&1
+
+systemctl disable --now smbd nmbd winbind systemd-resolved || true
+systemctl mask smbd nmbd winbind || true
+
+rm -f /etc/resolv.conf
+printf 'nameserver ${upstream_dns}\n' > /etc/resolv.conf
+
+sed -i '/127.0.1.1/d' /etc/hosts
+echo '${dc_ip} addc.${domain} addc' >> /etc/hosts
+
+mv /etc/samba/smb.conf /etc/samba/smb.conf.orig
+
+samba-tool domain provision \
+  --use-rfc2307 \
+  --realm='${realm}' \
+  --domain='${netbios}' \
+  --server-role=dc \
+  --dns-backend=SAMBA_INTERNAL \
+  --adminpass='${admin_password}' \
+  --option='dns forwarder=${upstream_dns}'
+
+cp /var/lib/samba/private/krb5.conf /etc/krb5.conf
+
+printf 'nameserver ${dc_ip}\nsearch ${domain}\n' > /etc/resolv.conf
+
+systemctl unmask samba-ad-dc
+systemctl enable --now samba-ad-dc
+sleep 15
+
+%{ for g in groups ~}
+samba-tool group add '${g}'
+%{ endfor ~}
+
+%{ for name, u in users ~}
+samba-tool user create '${name}' '${u.password}'
+samba-tool group addmembers '${u.group}' '${name}'
+%{ endfor ~}
+
+echo "ADDC provisioning finished"
+rm -- "$0"
